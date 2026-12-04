@@ -4,28 +4,46 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>MY MAR Project Hub</title>
-<meta http-equiv="refresh" content="0; url=https://claude.ai/artifact/2EsBDVj34RXt9ZrP1BPatD#today">
-<link rel="canonical" href="https://claude.ai/artifact/2EsBDVj34RXt9ZrP1BPatD#today">
+<title>MY MAR</title>
+<link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0b6e75">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MY MAR">
 <link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon-192.png">
 <style>
 body{margin:0;min-height:100vh;display:grid;place-items:center;font:16px/1.5 system-ui,sans-serif;background:#f4f5f4;color:#121618}
-@media(prefers-color-scheme:dark){body{background:#0d1112;color:#e8eceb}}
-main{text-align:center;padding:24px}
-.logo{width:56px;height:56px;border-radius:16px;background:#0b6e75;color:#fff;display:grid;place-items:center;font-weight:700;margin:0 auto 16px}
-a{display:inline-block;margin-top:14px;padding:12px 20px;border-radius:12px;background:#0b6e75;color:#fff;text-decoration:none;font-weight:600}
+@media(prefers-color-scheme:dark){body{background:#0d1112;color:#e8eceb}.card{background:#161b1c!important}}
+main{text-align:center;padding:24px;max-width:420px}
+.logo{width:64px;height:64px;border-radius:18px;background:#0b6e75;color:#fff;display:grid;place-items:center;font-weight:700;margin:0 auto 16px}
+.btn{display:block;margin:14px auto 0;padding:14px 20px;border-radius:12px;background:#0b6e75;color:#fff;text-decoration:none;font-weight:600;border:0;font-size:16px;width:100%;box-sizing:border-box;cursor:pointer}
+.btn.sec{background:transparent;color:inherit;border:1px solid #9aa3a1}
+.card{background:#fff;border-radius:14px;padding:14px 16px;margin-top:18px;text-align:left;font-size:15px}
 p{color:#69716f;margin:6px 0 0}
+ol{margin:6px 0 0;padding-left:20px}
 </style>
 </head>
 <body>
 <main>
 <div class="logo">MAR</div>
 <h1 style="margin:0;font-size:24px">MY MAR Project Hub</h1>
-<p>Opening on claude.ai…</p>
-<a href="https://claude.ai/artifact/2EsBDVj34RXt9ZrP1BPatD#today">Open the hub</a>
-<p style="font-size:13px;margin-top:16px">Sign in with your Claude account. Ask the project owner for access if you have not been invited.</p>
+<p id="msg">Sign in with your Claude account.</p>
+<a class="btn" id="open" href="https://claude.ai/artifact/2EsBDVj34RXt9ZrP1BPatD#today">Open the Hub</a>
+<button class="btn sec" id="install" hidden>Install as an app</button>
+<div class="card" id="ios" hidden><b>Put it on your iPhone like an app</b><ol><li>This page must be open in <b>Safari</b>.</li><li>Tap the Share button <b>⬆︎</b> at the bottom.</li><li>Scroll down and tap <b>Add to Home Screen</b>, then <b>Add</b>.</li></ol></div>
+<div class="card" id="andr" hidden><b>Put it on your phone like an app</b><ol><li>Tap the menu <b>⋮</b> at the top right of Chrome.</li><li>Tap <b>Install app</b> or <b>Add to Home screen</b>.</li></ol></div>
 </main>
-<script>location.replace('https://claude.ai/artifact/2EsBDVj34RXt9ZrP1BPatD#today');</script>
+<script>
+const HUB='https://claude.ai/artifact/2EsBDVj34RXt9ZrP1BPatD#today';
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true||/[?&]app=1/.test(location.search);
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if(standalone){document.getElementById('msg').textContent='Opening…';location.replace(HUB)}
+else{
+ const ua=navigator.userAgent;const ios=/iPhone|iPad|iPod/.test(ua);const android=/Android/.test(ua);
+ if(ios)document.getElementById('ios').hidden=false;else if(android)document.getElementById('andr').hidden=false;
+ let ev=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;const b=document.getElementById('install');b.hidden=false;b.onclick=async()=>{ev.prompt();await ev.userChoice;b.hidden=true}});
+}
+</script>
 </body>
 </html>
