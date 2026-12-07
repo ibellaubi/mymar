@@ -1,0 +1,5 @@
+.git/
+docs/
+sources/
+.env
+.env.*
